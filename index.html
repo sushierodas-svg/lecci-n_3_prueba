@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 4: Discriminación - Formación Ciudadana 5°</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-naranja: #db6015;
+            --color-amarillo: #f7be00;
+            --color-azul-oscuro: #244b5a;
+            --color-rojo-ladrillo: #993921;
+            --color-azul-claro: #f0f8ff;
+            --color-blanco: #ffffff;
+            --color-gris-claro: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: var(--color-azul-oscuro);
+        }
+
+        .contenedor-principal {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            position: relative;
+            background: linear-gradient(135deg, var(--color-azul-claro) 0%, var(--color-blanco) 100%);
+        }
+
+        .diapositiva {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            animation: fadeIn 0.6s ease-in-out;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .diapositiva.activa {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* PORTADA */
+        .portada {
+            background: linear-gradient(135deg, var(--color-naranja) 0%, var(--color-amarillo) 100%);
+            justify-content: space-around;
+            color: var(--color-blanco);
+            text-align: center;
+        }
+
+        .portada h1 {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .portada .subtitulo {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .portada .info-metadata {
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .ilustracion-portada {
+            font-size: 120px;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .mensaje-positivo {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-top: 30px;
+            background: rgba(255,255,255,0.25);
+            padding: 20px 40px;
+            border-radius: 15px;
+            max-width: 600px;
+        }
+
+        /* CONTENIDO GENERAL */
+        .slide-titulo {
+            font-size: 2.8em;
+            color: var(--color-naranja);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contenido-slide {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .slide-texto {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--color-azul-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .objetivos-lista {
+            background: var(--color-azul-claro);
+            border-left: 6px solid var(--color-naranja);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: left;
+            display: inline-block;
+            max-width: 700px;
+        }
+
+        .objetivo-item {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: var(--color-azul-oscuro);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .objetivo-item:before {
+            content: "✓";
+            color: var(--color-naranja);
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* PREGUNTAS Y REFLEXIÓN */
+        .pregunta-reflexion {
+            background: linear-gradient(135deg, rgba(247, 190, 0, 0.1) 0%, rgba(219, 96, 21, 0.1) 100%);
+            border: 2px solid var(--color-amarillo);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pregunta-reflexion p {
+            font-size: 1.2em;
+            color: var(--color-azul-oscuro);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .icono-pregunta {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        /* PALABRAS CLAVE */
+        .palabras-clave {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .tarjeta-palabra {
+            background: var(--color-blanco);
+            border: 3px solid var(--color-naranja);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tarjeta-palabra:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(219, 96, 21, 0.3);
+        }
+
+        .palabra-titulo {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--color-naranja);
+            margin-bottom: 10px;
+        }
+
+        .palabra-definicion {
+            font-size: 0.95em;
+            color: var(--color-azul-oscuro);
+            line-height: 1.6;
+        }
+
+        .icono-palabra {
+            font-size: 2.5em;
+            margin: 10px 0;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenido-bloques {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 950px;
+        }
+
+        .bloque-texto {
+            flex: 1;
+            text-align: left;
+        }
+
+        .bloque-texto h3 {
+            font-size: 1.5em;
+            color: var(--color-naranja);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .bloque-texto p {
+            font-size: 1.05em;
+            color: var(--color-azul-oscuro);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .bloque-imagen {
+            flex: 1;
+            text-align: center;
+        }
+
+        .ilustracion-contenido {
+            font-size: 100px;
+            line-height: 1;
+        }
+
+        /* EXPLORACIÓN VISUAL */
+        .area-exploracion {
+            width: 100%;
+            max-width: 800px;
+            background: var(--color-blanco);
+            border: 3px solid var(--color-naranja);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .elemento-interactivo {
+            background: linear-gradient(135deg, var(--color-azul-claro) 0%, rgba(247, 190, 0, 0.2) 100%);
+            border: 2px dashed var(--color-naranja);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .elemento-interactivo:hover {
+            background: linear-gradient(135deg, rgba(247, 190, 0, 0.2) 0%, var(--color-azul-claro) 100%);
+            transform: scale(1.02);
+            border-color: var(--color-amarillo);
+        }
+
+        .elemento-interactivo p {
+            font-size: 1.1em;
+            color: var(--color-azul-oscuro);
+            font-weight: 500;
+        }
+
+        .icono-interactivo {
+            font-size: 3em;
+            margin: 10px 0;
+        }
+
+        .informacion-revelada {
+            background: var(--color-azul-claro);
+            border-left: 5px solid var(--color-naranja);
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.95em;
+            color: var(--color-azul-oscuro);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .informacion-revelada.visible {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ACTIVIDADES */
+        .actividad-contenedor {
+            background: var(--color-blanco);
+            border: 3px solid var(--color-naranja);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 850px;
+            width: 100%;
+        }
+
+        .pregunta-actividad {
+            font-size: 1.3em;
+            color: var(--color-azul-oscuro);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(247, 190, 0, 0.1) 0%, rgba(219, 96, 21, 0.1) 100%);
+            border-radius: 10px;
+        }
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .opcion-boton {
+            padding: 15px 25px;
+            border: 2px solid var(--color-azul-oscuro);
+            background: var(--color-blanco);
+            color: var(--color-azul-oscuro);
+            font-size: 1.05em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .opcion-boton:hover:not(:disabled) {
+            background: var(--color-azul-claro);
+            border-color: var(--color-naranja);
+            transform: translateX(5px);
+        }
+
+        .opcion-boton:disabled {
+            cursor: not-allowed;
+        }
+
+        .opcion-boton.correcta {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .opcion-boton.incorrecta {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .retroalimentacion {
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.05em;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .retroalimentacion.visible {
+            display: block;
+        }
+
+        .retroalimentacion.correcta {
+            background: #c8e6c9;
+            color: #2e7d32;
+            border-left: 5px solid #4caf50;
+        }
+
+        .retroalimentacion.incorrecta {
+            background: #ffcdd2;
+            color: #c62828;
+            border-left: 5px solid #f44336;
+        }
+
+        .boton-reintentar {
+            padding: 12px 30px;
+            background: var(--color-naranja);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .boton-reintentar:hover {
+            background: var(--color-rojo-ladrillo);
+            transform: scale(1.05);
+        }
+
+        .boton-reintentar.visible {
+            display: inline-block;
+        }
+
+        /* JUEGO */
+        .juego-contenedor {
+            background: var(--color-blanco);
+            border: 3px solid var(--color-amarillo);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .instrucciones-juego {
+            background: linear-gradient(135deg, rgba(247, 190, 0, 0.2) 0%, rgba(219, 96, 21, 0.1) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+            color: var(--color-azul-oscuro);
+            text-align: center;
+        }
+
+        .pares-contenedor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .columna-pares {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tarjeta-juego {
+            padding: 20px;
+            background: var(--color-azul-claro);
+            border: 2px solid var(--color-azul-oscuro);
+            border-radius: 10px;
+            text-align: center;
+            cursor: grab;
+            font-weight: 500;
+            color: var(--color-azul-oscuro);
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .tarjeta-juego:hover {
+            background: var(--color-blanco);
+            border-color: var(--color-naranja);
+            transform: scale(1.02);
+        }
+
+        .tarjeta-juego.correcto {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .zona-respuesta {
+            padding: 15px;
+            background: var(--color-blanco);
+            border: 2px dashed var(--color-naranja);
+            border-radius: 8px;
+            min-height: 50px;
+            text-align: center;
+            color: var(--color-naranja);
+            font-weight: 600;
+        }
+
+        .zona-respuesta.completada {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        /* METACOGNICIÓN */
+        .reflexion-contenedor {
+            background: var(--color-blanco);
+            border: 3px solid var(--color-amarillo);
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 850px;
+            width: 100%;
+        }
+
+        .pregunta-metacognicion {
+            background: linear-gradient(135deg, rgba(247, 190, 0, 0.15) 0%, rgba(219, 96, 21, 0.1) 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border-left: 5px solid var(--color-amarillo);
+        }
+
+        .pregunta-metacognicion h4 {
+            font-size: 1.2em;
+            color: var(--color-naranja);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .espacio-reflexion {
+            background: var(--color-gris-claro);
+            border: 2px dashed var(--color-azul-oscuro);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 60px;
+            color: var(--color-azul-oscuro);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* CIERRE */
+        .cierre-contenedor {
+            background: linear-gradient(135deg, var(--color-amarillo) 0%, var(--color-naranja) 100%);
+            color: var(--color-blanco);
+            text-align: center;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 850px;
+        }
+
+        .felicitacion-titulo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .sello-logro {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: rotate 2s infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .mensaje-cierre {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* NAVEGACIÓN */
+        .navegacion {
+            position: fixed;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .boton-navegacion {
+            font-size: 4em;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        .boton-navegacion:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .boton-navegacion:active {
+            transform: scale(0.95);
+        }
+
+        .boton-navegacion.deshabilitado {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .indicador-progreso {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--color-azul-oscuro);
+            font-weight: 600;
+            background: var(--color-blanco);
+            padding: 10px 25px;
+            border-radius: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .diapositiva {
+                padding: 40px;
+            }
+
+            .contenido-bloques {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .palabras-clave {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pares-contenedor {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .portada h1 {
+                font-size: 2.5em;
+            }
+
+            .slide-titulo {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .diapositiva {
+                padding: 30px;
+            }
+
+            .palabras-clave {
+                grid-template-columns: 1fr;
+            }
+
+            .portada h1 {
+                font-size: 2em;
+            }
+
+            .slide-titulo {
+                font-size: 1.6em;
+            }
+
+            .navegacion {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .boton-navegacion {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div class="diapositiva activa">
+            <div class="ilustracion-portada">👥</div>
+            <h1 class="portada">Lección 4: Discriminación</h1>
+            <div class="portada subtitulo">Formación Ciudadana • 5° Primaria</div>
+            <div class="portada info-metadata">Colegio Escolaris • Aprendizaje Inclusivo</div>
+            <div class="portada mensaje-positivo">
+                🌟 Aprender sobre la discriminación nos ayuda a construir una sociedad más justa e inclusiva para todos.
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: OBJETIVOS -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Objetivos de Aprendizaje</h2>
+                <div class="objetivos-lista">
+                    <div class="objetivo-item">
+                        Comprender qué es la discriminación y por qué es injusta
+                    </div>
+                    <div class="objetivo-item">
+                        Identificar diferentes tipos de discriminación en la vida cotidiana
+                    </div>
+                    <div class="objetivo-item">
+                        Reflexionar sobre acciones que promuevan la igualdad y la inclusión
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">¿Qué Sabes Sobre Esto?</h2>
+                <div class="pregunta-reflexion">
+                    <div class="icono-pregunta">🤔</div>
+                    <p>¿Has visto alguna vez que alguien sea tratado de manera injusta o desigual por ser diferente?</p>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="icono-pregunta">💭</div>
+                    <p>¿Cómo crees que se siente alguien cuando es discriminado?</p>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="icono-pregunta">✨</div>
+                    <p>¿Qué podemos hacer para que todas las personas sean tratadas con respeto?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Palabras Clave</h2>
+                <div class="palabras-clave">
+                    <div class="tarjeta-palabra">
+                        <div class="icono-palabra">📖</div>
+                        <div class="palabra-titulo">Discriminación</div>
+                        <div class="palabra-definicion">Trato injusto o desigual hacia una persona por una característica específica como el género, la raza, la religión o el origen.</div>
+                    </div>
+                    <div class="tarjeta-palabra">
+                        <div class="icono-palabra">⚖️</div>
+                        <div class="palabra-titulo">Igualdad</div>
+                        <div class="palabra-definicion">Dar a todas las personas el mismo trato, los mismos derechos y las mismas oportunidades sin importar sus diferencias.</div>
+                    </div>
+                    <div class="tarjeta-palabra">
+                        <div class="icono-palabra">🤝</div>
+                        <div class="palabra-titulo">Inclusión</div>
+                        <div class="palabra-definicion">Permitir que todas las personas, sin importar sus características, participen y se sientan parte de un grupo o comunidad.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: CONTENIDO - QUÉ ES LA DISCRIMINACIÓN -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">¿Qué es la Discriminación?</h2>
+                <div class="contenido-bloques">
+                    <div class="bloque-imagen">
+                        <div class="ilustracion-contenido">🚫</div>
+                    </div>
+                    <div class="bloque-texto">
+                        <h3>Discriminación = Trato Injusto</h3>
+                        <p>La discriminación ocurre cuando una persona o grupo es tratado de manera injusta o desigual por una característica que tiene.</p>
+                        <p>Nadie debería ser excluido, rechazado o tratado como inferior por ser diferente en alguna forma.</p>
+                        <p>Todas las personas merecen respeto y trato equitativo, sin importar cómo se ven, de dónde vienen o qué religión practican.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: CONTENIDO - TIPOS DE DISCRIMINACIÓN -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Tipos de Discriminación</h2>
+                <div style="max-width: 900px; margin-top: 30px;">
+                    <div style="background: var(--color-azul-claro); padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 5px solid var(--color-naranja);">
+                        <h4 style="color: var(--color-naranja); font-weight: bold; margin-bottom: 10px;">👩‍🦱 Por género</h4>
+                        <p style="color: var(--color-azul-oscuro); line-height: 1.6;">Tratar mal a alguien por ser niño o niña. Por ejemplo, decir que las niñas no pueden jugar fútbol.</p>
+                    </div>
+                    <div style="background: var(--color-azul-claro); padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 5px solid var(--color-amarillo);">
+                        <h4 style="color: var(--color-naranja); font-weight: bold; margin-bottom: 10px;">🌍 Por origen o raza</h4>
+                        <p style="color: var(--color-azul-oscuro); line-height: 1.6;">Rechazar a alguien porque viene de otro país o tiene un color de piel diferente.</p>
+                    </div>
+                    <div style="background: var(--color-azul-claro); padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 5px solid var(--color-rojo-ladrillo);">
+                        <h4 style="color: var(--color-naranja); font-weight: bold; margin-bottom: 10px;">📚 Por capacidades o características físicas</h4>
+                        <p style="color: var(--color-azul-oscuro); line-height: 1.6;">Burlarse o excluir a alguien por tener discapacidad, usar gafas, o cualquier característica física.</p>
+                    </div>
+                    <div style="background: var(--color-azul-claro); padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 5px solid var(--color-naranja);">
+                        <h4 style="color: var(--color-naranja); font-weight: bold; margin-bottom: 10px;">✝️ Por religión o creencias</h4>
+                        <p style="color: var(--color-azul-oscuro); line-height: 1.6;">Rechazar o ridiculizar a alguien por sus creencias religiosas o espirituales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: CONTENIDO - IMPACTO DE LA DISCRIMINACIÓN -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">¿Cómo Afecta la Discriminación?</h2>
+                <div class="contenido-bloques">
+                    <div class="bloque-texto">
+                        <h3>Consecuencias Personales</h3>
+                        <p>Cuando alguien sufre discriminación:</p>
+                        <p>💔 Se siente triste, rechazado y solo</p>
+                        <p>😰 Puede perder confianza en sí mismo</p>
+                        <p>🚫 Podría evitar participar en actividades</p>
+                        <p>📉 Su rendimiento escolar puede afectarse</p>
+                    </div>
+                    <div class="bloque-imagen">
+                        <div class="ilustracion-contenido">😔</div>
+                    </div>
+                </div>
+                <div style="background: #fff3cd; border-left: 5px solid var(--color-amarillo); padding: 20px; margin-top: 30px; border-radius: 8px;">
+                    <p style="color: var(--color-azul-oscuro); font-weight: 500;">La discriminación es injusta y daña el bienestar de las personas. ¡Tenemos la responsabilidad de evitarla y combatirla!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: EXPLORACIÓN VISUAL -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Exploración Interactiva</h2>
+                <div class="area-exploracion">
+                    <p style="margin-bottom: 20px; color: var(--color-azul-oscuro); font-weight: 500;">Haz clic en cada situación para aprender cómo evitar la discriminación:</p>
+                    <div class="elemento-interactivo" onclick="toggleInfo(this)">
+                        <div class="icono-interactivo">🏫</div>
+                        <p>Situación en la escuela</p>
+                    </div>
+                    <div class="informacion-revelada">
+                        <strong>En la escuela:</strong> Incluye a todos en los juegos y actividades, sin importar su género, apariencia o habilidades. Haz amigos con personas diferentes a ti.
+                    </div>
+
+                    <div class="elemento-interactivo" onclick="toggleInfo(this)">
+                        <div class="icono-interactivo">👨‍👩‍👧‍👦</div>
+                        <p>En familia y comunidad</p>
+                    </div>
+                    <div class="informacion-revelada">
+                        <strong>Con familia y amigos:</strong> Respeta las diferencias religiosas, culturales y personales. Aprende sobre costumbres de otros y celebra la diversidad.
+                    </div>
+
+                    <div class="elemento-interactivo" onclick="toggleInfo(this)">
+                        <div class="icono-interactivo">🤝</div>
+                        <p>Cuando ves discriminación</p>
+                    </div>
+                    <div class="informacion-revelada">
+                        <strong>Si ves discriminación:</strong> Habla con un adulto, defiende a quien es tratado injustamente y no participes en burlas. Tu voz y tus acciones importan.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: ACTIVIDAD DE COMPRENSIÓN -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Actividad: Identifica el Problema</h2>
+                <div class="actividad-contenedor">
+                    <div class="pregunta-actividad">
+                        Situación: En el recreo, María quiere unirse a un juego de fútbol, pero sus compañeros dicen: "No, las niñas no juegan fútbol". ¿Qué está pasando?
+                    </div>
+                    <div class="opciones" id="opciones-actividad-1">
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'correcta')">
+                            A) Es discriminación de género
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            B) Es una regla normal del juego
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            C) Es una broma sin importancia
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            D) No está pasando nada malo
+                        </button>
+                    </div>
+                    <div class="retroalimentacion" id="feedback-actividad-1"></div>
+                    <button class="boton-reintentar" id="reintentar-1" onclick="reintentar('actividad-1')">Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: JUEGO EDUCATIVO -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Juego: Relaciona Conceptos</h2>
+                <div class="juego-contenedor">
+                    <div class="instrucciones-juego">
+                        ✨ Relaciona cada situación con el tipo de discriminación que representa. Haz clic en la situación y luego en el tipo correcto.
+                    </div>
+                    <div class="pares-contenedor">
+                        <div class="columna-pares">
+                            <p style="font-weight: bold; color: var(--color-naranja); margin-bottom: 10px;">Situaciones:</p>
+                            <div class="tarjeta-juego" data-respuesta="genero">Decir que los niños son más fuertes que las niñas</div>
+                            <div class="tarjeta-juego" data-respuesta="origen">Rechazar a alguien por venir de otro país</div>
+                            <div class="tarjeta-juego" data-respuesta="discapacidad">Burlarse de alguien con gafas</div>
+                            <div class="tarjeta-juego" data-respuesta="religion">No respetar el ayuno de un compañero</div>
+                        </div>
+                        <div class="columna-pares">
+                            <p style="font-weight: bold; color: var(--color-naranja); margin-bottom: 10px;">Tipos de discriminación:</p>
+                            <div class="zona-respuesta" data-tipo="genero">Género</div>
+                            <div class="zona-respuesta" data-tipo="origen">Origen/Raza</div>
+                            <div class="zona-respuesta" data-tipo="discapacidad">Capacidades</div>
+                            <div class="zona-respuesta" data-tipo="religion">Religión</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p id="estado-juego" style="color: var(--color-naranja); font-weight: bold; font-size: 1.1em;">Relaciona todas las situaciones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 11: APLICACIÓN PRÁCTICA -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Aplicación Práctica</h2>
+                <div class="actividad-contenedor">
+                    <div class="pregunta-actividad">
+                        Tu amigo Luis tiene discapacidad visual. En clase, algunos compañeros lo llaman "lentes" de forma burlona. ¿Qué deberías hacer?
+                    </div>
+                    <div class="opciones" id="opciones-actividad-2">
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'correcta')">
+                            A) Defenderlo y decirles que el apodo es discriminatorio
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            B) Reírte también para no quedar fuera
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            C) Ignorar la situación
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'correcta')">
+                            D) Acercarte a Luis y incluirlo en tus actividades
+                        </button>
+                    </div>
+                    <div class="retroalimentacion" id="feedback-actividad-2"></div>
+                    <button class="boton-reintentar" id="reintentar-2" onclick="reintentar('actividad-2')">Reintentar</button>
+                    <p style="margin-top: 20px; background: var(--color-azul-claro); padding: 15px; border-radius: 8px; color: var(--color-azul-oscuro); font-size: 0.95em; line-height: 1.6; text-align: left;">
+                        <strong>Reflexión:</strong> Cuando eres testigo de discriminación, puedes ser un aliado. Defender a quien sufre y incluir a todos demuestra valentía y empatía.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 12: REPASO FINAL -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Repaso de Conceptos Clave</h2>
+                <div class="actividad-contenedor">
+                    <div class="pregunta-actividad">
+                        ¿Cuál de los siguientes NO es un ejemplo de discriminación?
+                    </div>
+                    <div class="opciones" id="opciones-actividad-3">
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            A) Excluir a alguien por su color de piel
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            B) Burlar se de alguien por su discapacidad
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'correcta')">
+                            C) Invitar a todos a jugar sin importar sus diferencias
+                        </button>
+                        <button class="opcion-boton" onclick="verificarRespuesta(this, 'incorrecta')">
+                            D) Rechazar a alguien por su religión
+                        </button>
+                    </div>
+                    <div class="retroalimentacion" id="feedback-actividad-3"></div>
+                    <button class="boton-reintentar" id="reintentar-3" onclick="reintentar('actividad-3')">Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 13: METACOGNICIÓN -->
+        <div class="diapositiva">
+            <div class="contenido-slide">
+                <h2 class="slide-titulo">Reflexionemos Sobre Nuestro Aprendizaje</h2>
+                <div class="reflexion-contenedor">
+                    <div class="pregunta-metacognicion">
+                        <h4>🧠 ¿Qué fue lo más importante que aprendiste hoy?</h4>
+                        <div class="espacio-reflexion">Escribir aquí... (La discriminación es injusta y debemos respetar a todos)</div>
+                    </div>
+                    <div class="pregunta-metacognicion">
+                        <h4>💡 ¿Cómo puedes usar este aprendizaje en tu vida diaria?</h4>
+                        <div class="espacio-reflexion">Escribir aquí... (Incluir a todos, defender a quien sufre discriminación, respetar diferencias)</div>
+                    </div>
+                    <div class="pregunta-metacognicion">
+                        <h4>⭐ ¿En qué área te gustaría profundizar más?</h4>
+                        <div class="espacio-reflexion">Escribir aquí... (Cómo ayudar cuando veo discriminación, otras formas de inclusión)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 14: CIERRE -->
+        <div class="diapositiva">
+            <div class="cierre-contenedor">
+                <div class="felicitacion-titulo">¡Felicidades!</div>
+                <div class="sello-logro">🏆</div>
+                <div class="mensaje-cierre">
+                    <p><strong>Has completado la Lección 4: Discriminación</strong></p>
+                    <p style="margin-top: 15px;">Ahora comprendes que la discriminación es injusta y dañina. Has aprendido a identificar diferentes tipos de discriminación y cómo promover la inclusión.</p>
+                    <p style="margin-top: 15px; font-style: italic;">Recuerda: Tu voz, tus acciones y tu respeto hacia los demás pueden hacer que el mundo sea un lugar más justo e igualitario para todos. ¡Tú puedes hacer la diferencia! 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <div class="navegacion">
+        <span class="boton-navegacion" id="flecha-anterior" onclick="diapositivaAnterior()">⬅️</span>
+        <div class="indicador-progreso">
+            <span id="numero-diapositiva">1</span> / 14
+        </div>
+        <span class="boton-navegacion" id="flecha-siguiente" onclick="diapositivaSiguiente()">➡️</span>
+    </div>
+
+    <script>
+        let diapositivaActual = 0;
+        const totalDiapositivas = document.querySelectorAll('.diapositiva').length;
+
+        function mostrarDiapositiva(numero) {
+            const diapositivas = document.querySelectorAll('.diapositiva');
+            
+            if (numero >= totalDiapositivas) numero = totalDiapositivas - 1;
+            if (numero < 0) numero = 0;
+            
+            diapositivaActual = numero;
+            
+            diapositivas.forEach(slide => slide.classList.remove('activa'));
+            diapositivas[diapositivaActual].classList.add('activa');
+            
+            document.getElementById('numero-diapositiva').textContent = diapositivaActual + 1;
+            
+            // Controlar botones de navegación
+            document.getElementById('flecha-anterior').classList.toggle('deshabilitado', diapositivaActual === 0);
+            document.getElementById('flecha-siguiente').classList.toggle('deshabilitado', diapositivaActual === totalDiapositivas - 1);
+            
+            window.scrollTo(0, 0);
+        }
+
+        function diapositivaSiguiente() {
+            if (diapositivaActual < totalDiapositivas - 1) {
+                mostrarDiapositiva(diapositivaActual + 1);
+            }
+        }
+
+        function diapositivaAnterior() {
+            if (diapositivaActual > 0) {
+                mostrarDiapositiva(diapositivaActual - 1);
+            }
+        }
+
+        function toggleInfo(elemento) {
+            const info = elemento.nextElementSibling;
+            const todasLasInfos = documento.querySelectorAll('.informacion-revelada');
+            todasLasInfos.forEach(i => {
+                if (i !== info) i.classList.remove('visible');
+            });
+            info.classList.toggle('visible');
+        }
+
+        function verificarRespuesta(boton, tipo) {
+            const contenedor = boton.parentElement.parentElement;
+            const feedback = contenedor.querySelector('.retroalimentacion');
+            const reintentar = contenedor.querySelector('.boton-reintentar');
+            const opciones = contenedor.querySelectorAll('.opcion-boton');
+            
+            opciones.forEach(opt => opt.disabled = true);
+            
+            if (tipo === 'correcta') {
+                boton.classList.add('correcta');
+                feedback.classList.add('correcta', 'visible');
+                feedback.innerHTML = '✅ ¡Excelente! Respuesta correcta. Has comprendido bien el concepto.';
+            } else {
+                boton.classList.add('incorrecta');
+                feedback.classList.add('incorrecta', 'visible');
+                feedback.innerHTML = '❌ Intenta nuevamente. Piensa en lo que aprendimos sobre la discriminación.';
+                reintentar.classList.add('visible');
+            }
+        }
+
+        function reintentar(actividadId) {
+            const numero = actividadId.split('-')[1];
+            const contenedor = document.getElementById('opciones-actividad-' + numero).parentElement;
+            const opciones = contenedor.querySelectorAll('.opcion-boton');
+            const feedback = contenedor.querySelector('.retroalimentacion');
+            const reintentar = contenedor.querySelector('.boton-reintentar');
+            
+            opciones.forEach(opt => {
+                opt.disabled = false;
+                opt.classList.remove('correcta', 'incorrecta');
+            });
+            feedback.classList.remove('correcta', 'incorrecta', 'visible');
+            reintentar.classList.remove('visible');
+        }
+
+        // Teclas de navegación
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') diapositivaAnterior();
+            if (e.key === 'ArrowRight') diapositivaSiguiente();
+        });
+
+        // Inicializar
+        mostrarDiapositiva(0);
+    </script>
+</body>
+</html>
